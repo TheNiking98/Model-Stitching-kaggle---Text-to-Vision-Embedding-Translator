@@ -1,17 +1,17 @@
-# Text-to-Vision Embedding Translator 🚀
+# Text-to-Vision Embedding Translator
 
 [![Kaggle](https://img.shields.io/badge/Kaggle-Competition-blue.svg)](https://www.kaggle.com/)
 
 This repository contains the solution for a Kaggle competition aimed at mapping text embeddings to an image latent space. The pipeline achieved an outstanding performance (indicated by a 0.869 score) using a **Residual MLP architecture**, **Model Ensembling (Bagging)**, and **Test-Time Augmentation (MC Dropout)**.
 
-## 📖 Competition Overview
+## Competition Overview
 The objective is to build a robust translator/adapter that maps text embeddings (from a pre-trained text encoder) into the target vision latent space of a pre-trained VAE. 
 
 - **Task**: Learn a mapping from text-encoder space (1024-dimensional) $\rightarrow$ VAE latent space (1536-dimensional).
 - **Evaluation Metric**: **Mean Reciprocal Rank (MRR)**. Submissions are evaluated by ranking gallery vectors by similarity against the predicted embeddings.
 - **Deliverable**: A CSV file containing predicted JSON array embeddings for each test sample.
 
-## 🧠 Solution Architecture
+## Solution Architecture
 
 ### 1. Model: `ResMLPTranslator`
 A custom Multi-Layer Perceptron enhanced with residual connections.
@@ -31,7 +31,7 @@ An ensemble of 5 distinct models is trained to maximize retrieval performance:
 ### 4. Inference & Test-Time Augmentation (TTA)
 - **Monte Carlo (MC) Dropout**: During prediction, Dropout layers remain active. The network runs multiple forward passes (e.g., 5 samples per model) for the same test input. The predictions are averaged both across the MC passes and across the ensemble models, resulting in highly stable and accurate embeddings.
 
-## 🚀 How to Run
+## How to Run
 
 1. **Prerequisites**: Ensure you have downloaded the competition dataset (`train.npz`, `captions.txt`, `test.clean.npz`).
 2. **Setup Paths**: Update the data paths inside the `main()` function of the notebook to match your local or Kaggle environment.
@@ -44,7 +44,7 @@ An ensemble of 5 distinct models is trained to maximize retrieval performance:
    - Evaluate the full ensemble on the validation set.
    - Apply MC Dropout TTA on the test set and generate the final `submission_ensemble_TTA.csv`.
 
-## 📦 Dependencies
+## Dependencies
 - Python 3.x
 - `torch` (PyTorch)
 - `numpy`, `pandas`
